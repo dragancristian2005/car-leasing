@@ -1,19 +1,15 @@
-# Titlu proiect
-### Student(i)
+# Car leasing web app
+### Dragan Cristian-Florin
 
 ## Descriere
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+O aplicatie web pentru o firma care ofera servicii de leasing, cumparare si service autovehicul. Aplicatia va include o vairanta pentru utilizatori si una pentru admini.
+Un feature important al aplicatiei va fii abiliatea de a crea programari.
 
 ## Obiective
-Lorem ipsum
 
-* ob1
-* ob2
-* ob3
-    - sob31
-    - sob32
-    - ...
-* ....
+* un design atragator
+* optimizare cat mai buna
+* scalabilitate 
 
 ## Arhitectura
 Lorem ipsum ...
