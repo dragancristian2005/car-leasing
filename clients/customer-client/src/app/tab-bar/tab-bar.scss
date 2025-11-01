@@ -34,7 +34,6 @@
   align-items: center;
   padding: 10px 20px;
   background-color: black;
-
   overflow: hidden;
 
   animation: slideAndShrink 1.1s ease-out forwards;
@@ -44,6 +43,9 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
+
+    color: inherit;
+    text-decoration: none;
 
     .logo {
       height: 55px;
