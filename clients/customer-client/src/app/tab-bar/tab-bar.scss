@@ -4,7 +4,7 @@
     opacity: 0;
   }
 
-  60% {
+  35% {
     transform: translateY(100%);
     opacity: 1;
   }
@@ -49,8 +49,8 @@
 
     .logo {
       height: 55px;
-      width: 65px;
-      animation: slideInFromBottom 0.6s ease-out forwards;
+      width: 56px;
+      animation: slideInFromBottom 0.5s ease-out forwards;
     }
 
     .brand-name {
@@ -59,7 +59,7 @@
       font-family: 'Inter', sans-serif;
       font-weight: 600;
       letter-spacing: 1px;
-      animation: slideInFromBottom 0.5s ease-out forwards;
+      animation: slideInFromBottom 0.4s ease-out forwards;
     }
   }
 

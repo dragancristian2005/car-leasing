@@ -22,4 +22,9 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/appointment/appointment.routes').then((m) => m.APPOINTMENT_ROUTES),
   },
+  {
+    path: 'contact',
+    pathMatch: 'full',
+    loadChildren: () => import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),
+  },
 ];
