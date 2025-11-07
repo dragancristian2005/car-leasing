@@ -4,8 +4,116 @@
   </div>
   <div class="right-container">
     <p>We are here to<br>help you find your<br>dream car.</p>
-    <button mat-button type="button" class="contact-btn" routerLink="/contact">CONTACT US</button>
+    <button mat-button routerLink="/contact" type="button" class="contact-btn">CONTACT US</button>
   </div>
 </section>
 
-<section class="main-content"></section>
+<section class="featured-listings">
+  <div class="title-container black-border">
+    <p class="title black-text">Featured listings</p>
+  </div>
+  <div class="listings-container">
+    <app-listing></app-listing>
+    <app-listing></app-listing>
+    <app-listing></app-listing>
+  </div>
+</section>
+
+<section class="meet-the-team" appOnScrollAnimation>
+  <div class="title-container white-border">
+    <p class="title white-text">Meet the team</p>
+  </div>
+  <div class="team-container">
+    <app-team-member></app-team-member>
+    <app-team-member></app-team-member>
+    <app-team-member></app-team-member>
+    <app-team-member></app-team-member>
+  </div>
+</section>
+
+<section class="book-consultation">
+  <div class="upper-section">
+    <div class="description-container" appOnScrollAnimation>
+      <div class="title-container white-border">
+        <p class="title white-text">Book a consultation</p>
+      </div>
+      <p class="description">Spotlight on our White Glove Concierge Service. We'll pick up your car for service and drop it off, handle your financing online, or deliver your new car right to your driveway. We're giving convenience room to shine.</p>
+      <button mat-button routerLink="/contact" type="button" class="book-now-btn" appOnScrollAnimation>BOOK NOW</button>
+    </div>
+    <img
+      ngSrc="https://images.unsplash.com/photo-1574023240744-64c47c8c0676?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGVhbGVyc2hpcHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=900"
+      class="upper-right-image"
+      width="100"
+      height="100"
+      alt="Cars Image"
+      appOnScrollAnimation
+    >
+  </div>
+  <div class="lower-section">
+    <img
+      ngSrc="https://images.unsplash.com/photo-1615563868638-98253a7dc33b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2340"
+      alt="Cars image"
+      class="lower-left-image"
+      width="100"
+      height="100"
+      appOnScrollAnimation
+    >
+  </div>
+</section>
+
+<section class="work-with-us">
+  <div class="title-container" appOnScrollAnimation>
+    <p class="title">Why work with us</p>
+  </div>
+  <div class="info-container" appOnScrollAnimation>
+    <div class="info">
+      <div class="info-box">
+        <p class="main-content">20</p>
+        <p class="secondary-content">Years of experience</p>
+      </div>
+      <div class="info-box">
+        <p class="main-content">$8</p>
+        <p class="secondary-content">Million in cars sold</p>
+      </div>
+    </div>
+    <div class="info">
+      <div class="info-box">
+        <p class="main-content">4</p>
+        <p class="secondary-content">Dedicated agents</p>
+      </div>
+      <div class="info-box">
+        <p class="main-content">132</p>
+        <p class="secondary-content">Cars sold in 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="title-container black-border" appOnScrollAnimation>
+    <p class="title black-text">What our clients<br>say about us</p>
+  </div>
+  <div class="reviews-container">
+    <app-review></app-review>
+    <app-review></app-review>
+    <app-review></app-review>
+  </div>
+</section>
+
+<section class="get-in-touch">
+  <div class="container">
+    <div class="title-container white-border">
+      <p class="title white-text">Get in touch</p>
+    </div>
+    <div class="contacts-container">
+      <div class="contact">
+        <p class="type">Phone</p>
+        <p>(073) 222-2222</p>
+      </div>
+      <div class="contact">
+        <p class="type">Email</p>
+        <p>hello&#64;dealership.com</p>
+      </div>
+    </div>
+  </div>
+</section>

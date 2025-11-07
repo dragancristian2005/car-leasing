@@ -1,0 +1,41 @@
+.listing {
+  border: 2px solid #e3e3ce;
+
+  .listing-img {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    object-fit: cover;
+  }
+  .vehicle-details {
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-bottom: 28px;
+
+    .vehicle-type {
+      font-size: 18px;
+      font-weight: 300;
+      color: #444;
+    }
+
+    .vehicle-name {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .vehicle-metrics {
+      display: flex;
+      justify-content: space-around;
+
+      .metric-container {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        .icon {
+          color: #ef6600;
+        }
+      }
+    }
+  }
+}
