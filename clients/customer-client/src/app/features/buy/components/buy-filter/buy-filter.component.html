@@ -1,0 +1,52 @@
+<form [formGroup]="filterForm" class="filter-form">
+  <h2>Filters</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Make</mat-label>
+    <mat-select formControlName="make">
+      <mat-option [value]="null">All makes</mat-option>
+      @for (make of mock_makes; track make) {
+        <mat-option [value]="make">{{ make }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Min price</mat-label>
+      <input
+        matInput
+        type="number"
+        [min]="0"
+        formControlName="minPrice"
+        placeholder="e.g., 50000"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Max price</mat-label>
+      <input
+        matInput
+        type="number"
+        [min]="0"
+        formControlName="maxPrice"
+        placeholder="e.g., 100000"
+      />
+    </mat-form-field>
+  </div>
+
+  @if (minPrice?.hasError('min') || maxPrice?.hasError('min')) {
+    <mat-error>Price cannot be negative.</mat-error>
+  }
+
+  <mat-label class="slider-label"
+    >Min Horsepower: {{ filterForm.get('minHP')?.value }} HP</mat-label
+  >
+  <mat-slider min="100" max="800" step="10" discrete>
+    <input matSliderThumb formControlName="minHP" />
+  </mat-slider>
+
+  <button mat-stroked-button color="warn" type="button" (click)="resetFilters()">
+    Reset Filters
+  </button>
+</form>
