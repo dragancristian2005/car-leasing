@@ -13,20 +13,20 @@
 
     <div class="profile">
       @if (userPhotoUrl()) {
-      <button class="profile-icon-button logged-in">
-        <img
-          [ngSrc]="userPhotoUrl()!"
-          alt="Profile picture"
-          class="profile-picture"
-          width="50"
-          height="50"
-        />
-      </button>
+        <button class="profile-icon-button logged-in">
+          <img
+            [ngSrc]="userPhotoUrl()!"
+            alt="Profile picture"
+            class="profile-picture"
+            width="50"
+            height="50"
+          />
+        </button>
       } @else {
-      <button mat-button routerLink="/login" class="login-text">Log in</button>
-      <button mat-button routerLink="/login" class="profile-icon-button logged-out">
-        <span class="placeholder-icon">?</span>
-      </button>
+        <button mat-button routerLink="/auth" class="login-text">Log in</button>
+        <button mat-button routerLink="/auth" class="profile-icon-button logged-out">
+          <span class="placeholder-icon">?</span>
+        </button>
       }
     </div>
   </div>

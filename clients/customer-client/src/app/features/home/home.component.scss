@@ -148,7 +148,7 @@
 .featured-listings {
   position: relative;
   background-color: white;
-  height: 80vh;
+  min-height: 80vh;
   padding: 7vh 5vw;
 
   display: flex;
@@ -160,7 +160,9 @@
     font-family: 'Inter', sans-serif;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-around;
+
+    flex-wrap: wrap;
   }
 }
 
@@ -182,7 +184,7 @@
   .team-container {
     margin-top: -7vh;
     display: grid;
-    width: 60%;
+    width: 90vh;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
@@ -221,6 +223,7 @@
     }
 
     .description-container {
+      width: 55vw;
       opacity: 0;
       transform: translateY(10%);
       .description {

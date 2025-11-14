@@ -27,4 +27,9 @@ export const routes: Routes = [
     pathMatch: 'full',
     loadChildren: () => import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),
   },
+  {
+    path: 'auth',
+    pathMatch: 'full',
+    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
 ];
