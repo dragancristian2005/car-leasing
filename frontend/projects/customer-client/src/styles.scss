@@ -1,0 +1,39 @@
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background-color: black;
+  color: white;
+  font-family: 'Cormorant Garamond', sans-serif;
+}
+.white-text {
+  color: white;
+}
+.black-text {
+  color: black;
+}
+.white-border {
+  border-color: white;
+}
+.black-border {
+  border-color: black;
+}
+
+.error-snack-bar {
+  background-color: white !important;
+  color: black !important;
+
+  .mdc-button__label {
+    color: black !important;
+  }
+
+  .mat-mdc-snack-bar-action {
+    &:active,
+    &:focus,
+    &:hover {
+      color: #e8e8e8 !important;
+    }
+  }
+}

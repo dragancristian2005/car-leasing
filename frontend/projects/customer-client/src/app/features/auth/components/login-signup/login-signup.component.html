@@ -1,0 +1,100 @@
+<div class="auth-card">
+  <div class="logo-container">
+    <img ngSrc="/assets/logo.png" alt="Logo" width="100" height="100" />
+  </div>
+
+  <h2>{{ authType() === AuthTypes.LOGIN ? 'Log In' : 'Create Account' }}</h2>
+
+  <form [formGroup]="authForm" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+    <!--EMAIL-->
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" autocomplete="email" id="email" />
+      @if (authForm.get('email')?.hasError('required')) {
+        <mat-error>Email is required</mat-error>
+      }
+      @if (authForm.get('email')?.hasError('email')) {
+        <mat-error>Please enter a valid email address</mat-error>
+      }
+    </mat-form-field>
+    <!--PASSWORD-->
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        formControlName="password"
+        [type]="hidePassword() ? 'password' : 'text'"
+        autocomplete="current-password"
+      />
+      <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()">
+        <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+    </mat-form-field>
+    <!--REGISTRATION FIELDS ONLY-->
+    @if (authType() === AuthTypes.REGISTER) {
+      <!--CONFIRM PASSWORD-->
+      <mat-form-field appearance="outline">
+        <mat-label>Confirm Password</mat-label>
+        <input
+          matInput
+          formControlName="confirmPassword"
+          [type]="hideConfirmPassword() ? 'password' : 'text'"
+          autocomplete="new-password"
+        />
+        <button mat-icon-button matSuffix type="button" (click)="toggleConfirmPasswordVisibility()">
+          <mat-icon>{{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (authForm.get('confirmPassword')?.hasError('required')) {
+          <mat-error>Please confirm your password</mat-error>
+        }
+        @if (
+          !authForm.get('confirmPassword')?.hasError('required') &&
+          authForm.hasError('passwordMismatch')
+        ) {
+          <mat-error>Passwords do not match</mat-error>
+        }
+      </mat-form-field>
+      <!--USERNAME-->
+      <mat-form-field appearance="outline">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" type="text" />
+        @if (authForm.get('username')?.hasError('required')) {
+          <mat-error>Please enter a username</mat-error>
+        }
+      </mat-form-field>
+      <!--FIRST NAME-->
+      <mat-form-field appearance="outline">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName" type="text" />
+        @if (authForm.get('firstName')?.hasError('required')) {
+          <mat-error>Please enter your first name</mat-error>
+        }
+      </mat-form-field>
+      <!--LAST NAME-->
+      <mat-form-field appearance="outline">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName" type="text" />
+        @if (authForm.get('lastName')?.hasError('required')) {
+          <mat-error>Please enter a last name.</mat-error>
+        }
+      </mat-form-field>
+    }
+    <button mat-flat-button class="submit-btn" type="submit" [disabled]="authForm.invalid">
+      {{ authType() === AuthTypes.LOGIN ? 'Log In' : 'Create Account' }}
+    </button>
+  </form>
+
+  <div class="toggle-auth">
+    @if (authType() === AuthTypes.LOGIN) {
+      <span>Don't have an account?</span>
+      <button mat-button color="primary" type="button" (click)="toggleType(AuthTypes.REGISTER)">
+        Sign Up
+      </button>
+    } @else {
+      <span>Already have an account?</span>
+      <button mat-button color="primary" type="button" (click)="toggleType(AuthTypes.LOGIN)">
+        Log In
+      </button>
+    }
+  </div>
+</div>
