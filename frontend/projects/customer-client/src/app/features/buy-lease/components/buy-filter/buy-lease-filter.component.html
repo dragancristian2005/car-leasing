@@ -39,6 +39,16 @@
     <mat-error>Price cannot be negative.</mat-error>
   }
 
+  <mat-radio-group
+    aria-labelledby="buy-lease-radio-group-label"
+    class="buy-lease-radio-group"
+    formControlName="transactionType"
+  >
+    <mat-radio-button [value]="TransactionType.BUY">Buy</mat-radio-button>
+    <mat-radio-button [value]="TransactionType.LEASE">Lease</mat-radio-button>
+    <mat-radio-button [value]="TransactionType.BOTH">Both</mat-radio-button>
+  </mat-radio-group>
+
   <mat-label class="slider-label"
     >Min Horsepower: {{ filterForm.get('minHP')?.value }} HP</mat-label
   >

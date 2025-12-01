@@ -1,9 +1,22 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
 .listing {
   border: 2px solid #e3e3ce;
-  width: fit-content;
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
 
   .listing-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -44,18 +57,4 @@
 
 .listing:hover {
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-:host(.size-small) {
-  .listing-img {
-    width: 360px;
-    height: 300px;
-  }
-}
-
-:host(.size-large) {
-  .listing-img {
-    width: 400px;
-    height: 360px;
-  }
 }

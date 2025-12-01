@@ -50,19 +50,20 @@
   flex: 1;
 
   .filter-container {
-    width: 20%;
-    background-color: white;
+    flex: 0 0 20%;
+    max-width: 20%;
   }
 
   .products-container {
-    width: 80%;
+    flex: 1 1 80%;
+    min-width: 0;
     background-color: white;
-    padding: 5vh 0vw;
+    padding: 5vh 1vw;
     font-family: 'Inter', sans-serif;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
     justify-items: center;
-    gap: 24px;
+    gap: 16px;
   }
 }
 

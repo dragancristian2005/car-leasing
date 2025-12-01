@@ -3,7 +3,6 @@ package com.carleasing.auth.controller;
 import com.carleasing.auth.dto.AuthResponse;
 import com.carleasing.auth.dto.LoginRequest;
 import com.carleasing.auth.dto.RegisterRequest;
-import com.carleasing.auth.dto.UserView;
 import com.carleasing.auth.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,8 +21,8 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<UserView> register(@Valid @RequestBody RegisterRequest registerRequest) {
-        UserView created = authService.register(registerRequest);
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest registerRequest) {
+        AuthResponse created = authService.register(registerRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 

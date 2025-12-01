@@ -9,16 +9,11 @@ export const routes: Routes = [
     loadChildren: () => import('./features/home/home.routes').then((m) => m.HOME_ROUTES),
   },
   {
-    path: 'buy',
+    path: 'buy-lease',
     pathMatch: 'full',
     canActivate: [authGuard],
-    loadChildren: () => import('./features/buy/buy.routes').then((m) => m.BUY_ROUTES),
-  },
-  {
-    path: 'lease',
-    pathMatch: 'full',
-    canActivate: [authGuard],
-    loadChildren: () => import('./features/lease/lease.routes').then((m) => m.LEASE_ROUTES),
+    loadChildren: () =>
+      import('./features/buy-lease/buy-lease.routes').then((m) => m.BUY_LEASE_ROUTES),
   },
   {
     path: 'appointment',
@@ -46,5 +41,5 @@ export const routes: Routes = [
   {
     path: '**',
     redirectTo: 'home',
-  }
+  },
 ];

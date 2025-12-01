@@ -147,8 +147,7 @@
 .featured-listings {
   position: relative;
   background-color: white;
-  min-height: 80vh;
-  padding: 7vh 5vw;
+  padding: 7vh 5vw 18vh;
 
   display: flex;
   flex-direction: column;
@@ -162,6 +161,9 @@
     margin-top: 5vh;
     color: black;
     font-family: 'Inter', sans-serif;
+    > * {
+      max-width: 500px;
+    }
   }
 }
 

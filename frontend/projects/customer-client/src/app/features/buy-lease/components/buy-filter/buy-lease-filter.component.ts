@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, Output, inject, EventEmitter } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { MatError, MatFormField } from '@angular/material/form-field';
 import { MatLabel } from '@angular/material/form-field';
@@ -7,6 +7,8 @@ import { MatOption, MatSelect } from '@angular/material/select';
 import { MatInput } from '@angular/material/input';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { MatButton } from '@angular/material/button';
+import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
+import { TransactionType } from '../../models/transaction.types';
 
 export interface CarFilter {
   make: string | null;
@@ -16,7 +18,7 @@ export interface CarFilter {
 }
 
 @Component({
-  selector: 'app-buy-filter',
+  selector: 'app-buy-lease-filter',
   imports: [
     ReactiveFormsModule,
     MatFormField,
@@ -28,11 +30,14 @@ export interface CarFilter {
     MatButton,
     MatOption,
     MatError,
+    MatRadioButton,
+    MatRadioGroup,
+    FormsModule,
   ],
-  templateUrl: './buy-filter.component.html',
-  styleUrl: './buy-filter.component.scss',
+  templateUrl: './buy-lease-filter.component.html',
+  styleUrl: './buy-lease-filter.component.scss',
 })
-export class BuyFilterComponent implements OnInit, OnDestroy {
+export class BuyLeaseFilterComponent implements OnInit, OnDestroy {
   @Output() filterChange = new EventEmitter<CarFilter>();
 
   private fb = inject(FormBuilder);
@@ -44,6 +49,7 @@ export class BuyFilterComponent implements OnInit, OnDestroy {
     minPrice: [null],
     maxPrice: [null],
     minHP: [200],
+    transactionType: [TransactionType.BOTH],
   });
 
   get make() {
@@ -57,6 +63,9 @@ export class BuyFilterComponent implements OnInit, OnDestroy {
   }
   get minHP() {
     return this.filterForm.get('minHP');
+  }
+  get transactionType() {
+    return this.filterForm.get('transactionType');
   }
 
   ngOnInit() {
@@ -75,4 +84,6 @@ export class BuyFilterComponent implements OnInit, OnDestroy {
     this.destroy$.next();
     this.destroy$.complete();
   }
+
+  protected readonly TransactionType = TransactionType;
 }
