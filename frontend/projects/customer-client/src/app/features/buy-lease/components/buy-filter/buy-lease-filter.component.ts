@@ -77,7 +77,7 @@ export class BuyLeaseFilterComponent implements OnInit, OnDestroy {
   }
 
   resetFilters() {
-    this.filterForm.reset({ minHP: 200 });
+    this.filterForm.reset({ minHP: 200, transactionType: TransactionType.BOTH });
   }
 
   ngOnDestroy() {
