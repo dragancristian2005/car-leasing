@@ -1,4 +1,4 @@
-package com.auth.auth_service;
+package com.carleasing.auth;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
