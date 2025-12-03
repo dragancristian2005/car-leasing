@@ -17,7 +17,7 @@
     <module>common-lib</module>
     <module>auth-service</module>
     <module>api-gateway</module>
-    <module>customer-service</module>
+    <module>inventory-service</module>
 </modules>
 
     <properties>

@@ -11,7 +11,7 @@ spring:
           uri: http://localhost:8081
           predicates:
             - Path=/api/auth/**
-        - id: customer-service
+        - id: inventory-service
           uri: http://localhost:8082
           predicates:
-            - Path=/api/customer/**
+            - Path=/api/inventory/**

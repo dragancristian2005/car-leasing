@@ -1,4 +1,4 @@
-package com.carleasing.customer.exception;
+package com.carleasing.inventory.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -25,5 +25,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> carNotFoundException(CarNotFoundException ex, HttpServletRequest request) {
         // Error 404
         return build(HttpStatus.NOT_FOUND, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(CarAlreadyExists.class)
+    public ResponseEntity<ErrorResponse> carAlreadyExists(CarAlreadyExists ex, HttpServletRequest request) {
+        // Error 409
+        return build(HttpStatus.CONFLICT, ex.getMessage(), request);
     }
 }

@@ -1,4 +1,4 @@
-package com.carleasing.customer.exception;
+package com.carleasing.inventory.exception;
 
 import java.time.Instant;
 

@@ -1,4 +1,4 @@
-package com.carleasing.customer.model;
+package com.carleasing.inventory.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
