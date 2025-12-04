@@ -1,5 +1,8 @@
 package com.carleasing.auth.dto;
 
+import com.carleasing.common.model.Role;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
@@ -18,5 +21,8 @@ public record RegisterRequest (
     String firstName,
 
     @NotBlank(message = "Last name is required")
-    String lastName
+    String lastName,
+
+    @Enumerated(EnumType.STRING)
+    Role role
 ) {}

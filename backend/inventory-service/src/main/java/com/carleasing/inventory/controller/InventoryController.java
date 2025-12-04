@@ -6,6 +6,7 @@ import com.carleasing.inventory.dto.CreateCarResponse;
 import com.carleasing.inventory.service.InventoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,37 +14,38 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/inventory")
+@RequestMapping("api/inventory")
 @RequiredArgsConstructor
 public class InventoryController {
     private final InventoryService inventoryService;
 
     @GetMapping("/cars")
-    public List<CarView> getCars() {
-        return inventoryService.findAll();
+    public ResponseEntity<List<CarView>> getCars() {
+        return ResponseEntity.ok(inventoryService.findAll());
     }
 
     @GetMapping("/car/id/{id}")
-    public CarView findById(@PathVariable UUID id) {
-        return inventoryService.findById(id);
+    public ResponseEntity<CarView> findById(@PathVariable UUID id) {
+        return ResponseEntity.ok(inventoryService.findById(id));
     }
 
     @GetMapping("/car/vin/{vin}")
-    public CarView findByVin(@PathVariable String vin) {
-        return inventoryService.findByVin(vin);
+    public ResponseEntity<CarView> findByVin(@PathVariable String vin) {
+        return ResponseEntity.ok(inventoryService.findByVin(vin));
     }
 
     @PostMapping("/car")
-    @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAuthority('ADMIN')")
-    public CreateCarResponse createCar(@RequestBody CreateCarRequest createCarRequest) {
-        return inventoryService.createCar(createCarRequest);
+    public ResponseEntity<CreateCarResponse> createCar(@RequestBody CreateCarRequest request) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(inventoryService.createCar(request));
     }
 
     @DeleteMapping("/car/id/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("hasAuthority('ADMIN')")
-    public void deleteCar(@PathVariable UUID id) {
+    public ResponseEntity<Void> deleteCar(@PathVariable UUID id) {
         inventoryService.deleteCar(id);
+        return ResponseEntity.noContent().build();
     }
 }

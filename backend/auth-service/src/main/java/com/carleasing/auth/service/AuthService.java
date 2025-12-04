@@ -30,6 +30,7 @@ public class AuthService {
                 .username(request.username())
                 .firstName(request.firstName())
                 .lastName(request.lastName())
+                .role(request.role())
                 .build();
 
         User createdUser = userRepository.save(user);
