@@ -154,7 +154,6 @@
 
   .listings-container {
     display: flex;
-    flex-wrap: wrap;
     flex-direction: row;
     justify-content: space-around;
     gap: 16px;
@@ -162,7 +161,7 @@
     color: black;
     font-family: 'Inter', sans-serif;
     > * {
-      max-width: 500px;
+      max-width: 28vw;
     }
   }
 }
@@ -213,6 +212,7 @@
     flex-direction: row;
     justify-content: space-between;
     background-color: #ef6600;
+    overflow: hidden;
 
     .upper-right-image {
       opacity: 0;
@@ -241,7 +241,8 @@
 
       .title-container {
         z-index: 2;
-        border-left: 2px solid;
+        border-left-width: 2px;
+        border-left-style: solid;
         height: fit-content;
         margin-top: 7vh;
         margin-left: 5vw;
@@ -444,7 +445,8 @@
 
 .title-container {
   z-index: 2;
-  border-left: 2px solid;
+  border-left-width: 2px;
+  border-left-style: solid;
   height: fit-content;
 
   .title {
