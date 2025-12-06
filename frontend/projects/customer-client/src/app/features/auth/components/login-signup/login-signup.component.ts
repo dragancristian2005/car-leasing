@@ -1,6 +1,4 @@
-import { AuthService } from 'shared-lib';
 import { Component, effect, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import {
   AbstractControl,
@@ -13,8 +11,8 @@ import { MatError, MatFormField, MatSuffix, MatLabel } from '@angular/material/f
 import { MatInput } from '@angular/material/input';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuthTypes } from '../../models/auth.types';
+import { AuthFacadeService } from '../../services/auth-facade.service';
 
 @Component({
   selector: 'app-login-signup',
@@ -32,16 +30,16 @@ import { AuthTypes } from '../../models/auth.types';
   ],
   templateUrl: './login-signup.component.html',
   styleUrl: './login-signup.component.scss',
+  standalone: true,
 })
 export class LoginSignupComponent {
-  private authService = inject(AuthService);
-  private router = inject(Router);
+  private authFacade = inject(AuthFacadeService);
   private fb = inject(FormBuilder);
-  private snackBar = inject(MatSnackBar);
 
   authType = signal<AuthTypes>(AuthTypes.LOGIN);
   hidePassword = signal<boolean>(true);
   hideConfirmPassword = signal<boolean>(true);
+  AuthTypes = AuthTypes;
 
   authForm = this.fb.group(
     {
@@ -93,26 +91,12 @@ export class LoginSignupComponent {
     const password = this.authForm.get('password')!.value as string;
 
     if (this.authType() === AuthTypes.LOGIN) {
-      return this.authService.login({ email, password }).subscribe({
-        next: (_) => this.router.navigate(['/']),
-        error: (err) => {
-          console.error(err);
-          this.showSnackBar(err.error.message);
-        },
-      });
+      this.authFacade.login(email, password);
     } else {
       const username = this.authForm.get('username')!.value as string;
       const firstName = this.authForm.get('firstName')!.value as string;
       const lastName = this.authForm.get('lastName')!.value as string;
-      return this.authService
-        .register({ email, password, username, firstName, lastName })
-        .subscribe({
-          next: (_) => this.router.navigate(['/']),
-          error: (err) => {
-            console.error(err);
-            this.showSnackBar(err.error.message);
-          },
-        });
+      this.authFacade.register(username, firstName, lastName, email, password);
     }
   }
 
@@ -168,15 +152,4 @@ export class LoginSignupComponent {
       lastNameCtrl: this.authForm.get('lastName'),
     };
   }
-
-  private showSnackBar(message: string, action: string = 'Close') {
-    this.snackBar.open(message, action, {
-      duration: 3000,
-      horizontalPosition: 'center',
-      verticalPosition: 'bottom',
-      panelClass: ['error-snack-bar'],
-    });
-  }
-
-  protected readonly AuthTypes = AuthTypes;
 }

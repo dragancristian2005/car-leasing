@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { BuyLeaseFilterComponent } from './components/buy-filter/buy-lease-filter.component';
-import { NgOptimizedImage } from '@angular/common';
 import { ListingComponent } from '../home/components/listing/listing.component';
 
 @Component({
