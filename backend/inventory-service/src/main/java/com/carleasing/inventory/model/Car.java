@@ -1,5 +1,8 @@
 package com.carleasing.inventory.model;
 
+import com.carleasing.common.model.AcquisitionType;
+import com.carleasing.common.model.Fuel;
+import com.carleasing.common.model.Transmission;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -30,6 +33,20 @@ public class Car {
     private String model;
 
     @Column(nullable = false)
+    private String type;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Transmission transmission;
+
+    @Column(nullable = false)
+    private Integer weight;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Fuel fuel;
+
+    @Column(nullable = false)
     private String color;
 
     @Column(nullable = false)
@@ -49,4 +66,8 @@ public class Car {
 
     @Column(nullable = false)
     private Integer maxCapacity;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private AcquisitionType acquisition_type;
 }

@@ -1,14 +1,19 @@
-import { Component, HostBinding, Input } from '@angular/core';
+import { Component, input, OnInit } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, TitleCasePipe } from '@angular/common';
+import { CarView } from 'shared-lib';
 
 @Component({
   selector: 'app-listing',
-  imports: [MatIcon, NgOptimizedImage],
+  imports: [MatIcon, NgOptimizedImage, TitleCasePipe],
   templateUrl: './listing.component.html',
   styleUrl: './listing.component.scss',
 })
-export class ListingComponent {
-  featuredListing1ImgLink =
-    'https://images.unsplash.com/photo-1717082842911-9e55aeaf80cb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=987';
+export class ListingComponent implements OnInit {
+  car = input.required<CarView>();
+  featuredListing1ImgLink = '/assets/unavailable-car.jpg'; // !!! CHANGE AFTER IMPLEMENTING IMAGES
+
+  ngOnInit() {
+    console.log('new car new car', this.car());
+  }
 }

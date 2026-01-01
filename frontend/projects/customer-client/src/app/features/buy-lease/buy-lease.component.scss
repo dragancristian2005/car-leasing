@@ -77,3 +77,10 @@
     object-fit: fill;
   }
 }
+
+.loading-spinner {
+  margin: auto;
+  ::ng-deep circle {
+    stroke: #ef6600;
+  }
+}
