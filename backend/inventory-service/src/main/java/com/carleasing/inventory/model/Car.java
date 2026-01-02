@@ -16,7 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "_car")
+@Table(name = "_car", indexes = @Index(name = "idx_brand", columnList = "brand"))
 public class Car {
 
     @Id

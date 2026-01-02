@@ -5,7 +5,7 @@
     <mat-label>Make</mat-label>
     <mat-select formControlName="make">
       <mat-option [value]="null">All makes</mat-option>
-      @for (make of mock_makes; track make) {
+      @for (make of allBrands(); track make) {
         <mat-option [value]="make">{{ make }}</mat-option>
       }
     </mat-select>
@@ -42,18 +42,18 @@
   <mat-radio-group
     aria-labelledby="buy-lease-radio-group-label"
     class="buy-lease-radio-group"
-    formControlName="transactionType"
+    formControlName="acquisitionType"
   >
-    <mat-radio-button [value]="TransactionType.BUY">Buy</mat-radio-button>
-    <mat-radio-button [value]="TransactionType.LEASE">Lease</mat-radio-button>
-    <mat-radio-button [value]="TransactionType.BOTH">Both</mat-radio-button>
+    <mat-radio-button [value]="AcquisitionType.PURCHASE">Buy</mat-radio-button>
+    <mat-radio-button [value]="AcquisitionType.LEASE">Lease</mat-radio-button>
+    <mat-radio-button [value]="null">Both</mat-radio-button>
   </mat-radio-group>
 
   <mat-label class="slider-label"
-    >Min Horsepower: {{ filterForm.get('minHP')?.value }} HP</mat-label
+    >Min Horsepower: {{ filterForm.get('minHp')?.value }} HP</mat-label
   >
   <mat-slider min="100" max="800" step="10" discrete>
-    <input matSliderThumb formControlName="minHP" />
+    <input matSliderThumb formControlName="minHp" />
   </mat-slider>
 
   <button mat-stroked-button color="warn" type="button" (click)="resetFilters()">

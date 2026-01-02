@@ -8,14 +8,9 @@ import { MatInput } from '@angular/material/input';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { MatButton } from '@angular/material/button';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
-import { TransactionType } from '../../models/transaction.types';
-
-export interface CarFilter {
-  make: string | null;
-  minPrice: number | null;
-  maxPrice: number | null;
-  minHP: number | null;
-}
+import { CarFilter, AcquisitionType } from 'shared-lib';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { CarsFacadeService } from '../../services/cars-facade.service';
 
 @Component({
   selector: 'app-buy-lease-filter',
@@ -40,16 +35,18 @@ export interface CarFilter {
 export class BuyLeaseFilterComponent implements OnInit, OnDestroy {
   @Output() filterChange = new EventEmitter<CarFilter>();
 
+  private carsFacadeService = inject(CarsFacadeService);
   private fb = inject(FormBuilder);
   private destroy$ = new Subject<void>();
 
-  mock_makes = ['Audi', 'BMW', 'Mercedes-Benz', 'Toyota', 'Honda'];
+  allBrands = toSignal(this.carsFacadeService.getAllBrands());
+
   filterForm = this.fb.group({
     make: [null],
     minPrice: [null],
     maxPrice: [null],
-    minHP: [200],
-    transactionType: [TransactionType.BOTH],
+    minHp: [200],
+    acquisitionType: [null],
   });
 
   get make() {
@@ -62,10 +59,10 @@ export class BuyLeaseFilterComponent implements OnInit, OnDestroy {
     return this.filterForm.get('maxPrice');
   }
   get minHP() {
-    return this.filterForm.get('minHP');
+    return this.filterForm.get('minHp');
   }
-  get transactionType() {
-    return this.filterForm.get('transactionType');
+  get acquisitionType() {
+    return this.filterForm.get('acquisitionType');
   }
 
   ngOnInit() {
@@ -77,7 +74,7 @@ export class BuyLeaseFilterComponent implements OnInit, OnDestroy {
   }
 
   resetFilters() {
-    this.filterForm.reset({ minHP: 200, transactionType: TransactionType.BOTH });
+    this.filterForm.reset({ minHp: 200, acquisitionType: null });
   }
 
   ngOnDestroy() {
@@ -85,5 +82,5 @@ export class BuyLeaseFilterComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  protected readonly TransactionType = TransactionType;
+  protected readonly AcquisitionType = AcquisitionType;
 }

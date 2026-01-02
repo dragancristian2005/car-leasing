@@ -1,7 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CarView } from '../models/inventory.models';
-import { tap } from 'rxjs';
+import { CarFilter, CarView } from '../models/inventory.models';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +9,11 @@ export class InventoryService {
   private http = inject(HttpClient);
   private readonly API_URL = 'http://localhost:8080/api/inventory';
 
-  browseCars() {
-    return this.http.get<CarView[]>(`${this.API_URL}/cars`).pipe(tap((res) => res));
+  browseCars(filter?: CarFilter) {
+    return this.http.post<CarView[]>(`${this.API_URL}/cars`, filter);
+  }
+
+  getAllBrands() {
+    return this.http.get<string[]>(`${this.API_URL}/brands`);
   }
 }

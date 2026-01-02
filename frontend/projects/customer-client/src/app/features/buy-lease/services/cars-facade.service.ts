@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { InventoryService } from 'shared-lib';
+import { InventoryService, CarFilter } from 'shared-lib';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { tap, finalize } from 'rxjs';
 
@@ -12,13 +12,23 @@ export class CarsFacadeService {
 
   isLoading = signal(false);
 
-  browseCars() {
+  browseCars(filter?: CarFilter) {
     this.isLoading.set(true);
-    return this.inventoryService.browseCars().pipe(
+    return this.inventoryService.browseCars(filter).pipe(
       tap({
-        error: (err) => this.showSnackBar(err.error.message),
+        error: (err) => this.showSnackBar(err.message),
       }),
-      finalize(() => this.isLoading.set(false))
+      finalize(() => this.isLoading.set(false)),
+    );
+  }
+
+  getAllBrands() {
+    this.isLoading.set(true);
+    return this.inventoryService.getAllBrands().pipe(
+      tap({
+        error: (err) => this.showSnackBar(err.message),
+      }),
+      finalize(() => this.isLoading.set(false)),
     );
   }
 

@@ -7,7 +7,10 @@
     height="100"
   />
   <div class="vehicle-details">
-    <p class="vehicle-type">{{this.car().type}}</p>
+    <div class="general-info">
+      <p class="vehicle-type">{{this.car().type}}</p>
+      <p class="vehicle-price">{{this.car().price}} <strong>€</strong></p>
+    </div>
     <p class="vehicle-name">{{this.car().brand}} {{this.car().model}}</p>
 
     <div class="vehicle-metrics">

@@ -31,6 +31,14 @@ export enum Fuel {
 }
 
 export enum AcquisitionType {
-  PURCHASE = 'Purchase',
-  LEASE = 'Lease',
+  PURCHASE = 'PURCHASE',
+  LEASE = 'LEASE',
+}
+
+export interface CarFilter {
+  make?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  acquisitionType?: AcquisitionType;
+  minHp?: number;
 }

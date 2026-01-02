@@ -7,7 +7,7 @@
 
   <section class="buy-section">
     <div class="filter-container">
-      <app-buy-lease-filter></app-buy-lease-filter>
+      <app-buy-lease-filter (filterChange)="filterChange($event)"></app-buy-lease-filter>
     </div>
     @if (isLoading()) {
       <mat-spinner class="loading-spinner"></mat-spinner>

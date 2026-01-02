@@ -27,10 +27,17 @@
     padding-right: 24px;
     padding-bottom: 28px;
 
-    .vehicle-type {
-      font-size: 18px;
-      font-weight: 300;
-      color: #444;
+    .general-info {
+      display: flex;
+      justify-content: space-between;
+      flex-direction: row;
+
+      .vehicle-type,
+      .vehicle-price {
+        font-size: 18px;
+        font-weight: 300;
+        color: #444;
+      }
     }
 
     .vehicle-name {

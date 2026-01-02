@@ -1,9 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { BuyLeaseFilterComponent } from './components/buy-filter/buy-lease-filter.component';
 import { ListingComponent } from '../home/components/listing/listing.component';
 import { CarsFacadeService } from './services/cars-facade.service';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { CarFilter, CarView } from 'shared-lib';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-buy-lease',
@@ -13,6 +15,19 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 })
 export class BuyLeaseComponent {
   private carsFacadeService = inject(CarsFacadeService);
-  cars = toSignal(this.carsFacadeService.browseCars(), { initialValue: [] });
+
+  private filter = signal<CarFilter>({});
+
+  cars = toSignal(
+    toObservable(this.filter).pipe(
+      switchMap((filter) => this.carsFacadeService.browseCars(filter)),
+    ),
+    { initialValue: [] as CarView[] },
+  );
+
   isLoading = this.carsFacadeService.isLoading;
+
+  filterChange(filter: CarFilter) {
+    this.filter.set(filter);
+  }
 }

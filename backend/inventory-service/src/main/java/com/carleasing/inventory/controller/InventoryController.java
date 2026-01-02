@@ -1,5 +1,6 @@
 package com.carleasing.inventory.controller;
 
+import com.carleasing.inventory.dto.CarFilter;
 import com.carleasing.inventory.dto.CarView;
 import com.carleasing.inventory.dto.CreateCarRequest;
 import com.carleasing.inventory.dto.CreateCarResponse;
@@ -19,9 +20,14 @@ import java.util.UUID;
 public class InventoryController {
     private final InventoryService inventoryService;
 
-    @GetMapping("/cars")
-    public ResponseEntity<List<CarView>> getCars() {
-        return ResponseEntity.ok(inventoryService.findAll());
+    @PostMapping("/cars")
+    public ResponseEntity<List<CarView>> getCars(@RequestBody(required = false) CarFilter carFilter) {
+        return ResponseEntity.ok(inventoryService.findAll(carFilter));
+    }
+
+    @GetMapping("/brands")
+    public ResponseEntity<List<String>> getBrands() {
+        return ResponseEntity.ok(inventoryService.getAllBrands());
     }
 
     @GetMapping("/car/id/{id}")

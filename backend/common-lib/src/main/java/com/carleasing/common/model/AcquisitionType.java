@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum AcquisitionType {
-    PURCHASE("Purchase"),
-    LEASE("Lease");
+    PURCHASE("PURCHASE"),
+    LEASE("LEASE");
 
     private final String value;
 }
