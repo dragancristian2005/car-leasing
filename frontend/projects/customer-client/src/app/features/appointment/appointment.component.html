@@ -1,1 +1,96 @@
-<p>appointment works!</p>
+<div class="page-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="title-container">
+      <p class="title">Schedule Your Visit</p>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="content-section">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Book an Appointment</h2>
+        <p>Select a service and a time that works for you. We'll handle the rest.</p>
+      </div>
+
+      <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+            <input matInput formControlName="firstName" placeholder="John" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput formControlName="lastName" placeholder="Doe" />
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" placeholder="john@example.com" />
+            <mat-icon matSuffix>email</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone" placeholder="(555) 000-0000" />
+            <mat-icon matSuffix>phone</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Service Type</mat-label>
+            <mat-select formControlName="type">
+              <mat-option value="test-drive">Test Drive</mat-option>
+              <mat-option value="service">Maintenance / Service</mat-option>
+              <mat-option value="consultation">Sales Consultation</mat-option>
+              <mat-option value="finance">Financing Discussion</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Preferred Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              formControlName="date"
+              (click)="picker.open()"
+              readonly
+              class="pointer-cursor"
+            />
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Preferred Time</mat-label>
+            <mat-select formControlName="time">
+              @for (slot of timeSlots; track slot) {
+                <mat-option [value]="slot">{{ slot }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matSuffix>access_time</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Additional Notes</mat-label>
+          <textarea
+            matInput
+            formControlName="notes"
+            rows="4"
+            placeholder="Tell us about your specific needs..."
+          ></textarea>
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" class="submit-btn">CONFIRM BOOKING</button>
+      </form>
+    </div>
+  </section>
+</div>
