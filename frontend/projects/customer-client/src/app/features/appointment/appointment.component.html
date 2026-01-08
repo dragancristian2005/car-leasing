@@ -45,10 +45,10 @@
           <mat-form-field appearance="outline">
             <mat-label>Service Type</mat-label>
             <mat-select formControlName="type">
-              <mat-option value="test-drive">Test Drive</mat-option>
-              <mat-option value="service">Maintenance / Service</mat-option>
-              <mat-option value="consultation">Sales Consultation</mat-option>
-              <mat-option value="finance">Financing Discussion</mat-option>
+              <mat-option [value]="AppointmentType.TEST_DRIVE">Test Drive</mat-option>
+              <mat-option [value]="AppointmentType.SERVICE">Maintenance / Service</mat-option>
+              <mat-option [value]="AppointmentType.CONSULTATION">Sales Consultation</mat-option>
+              <mat-option [value]="AppointmentType.FINANCE">Financing Discussion</mat-option>
             </mat-select>
           </mat-form-field>
 

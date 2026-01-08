@@ -11,6 +11,7 @@ import { MatOption } from '@angular/material/core';
 import { MatSelect } from '@angular/material/select';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton } from '@angular/material/button';
+import { AppointmentPostRequest, AppointmentType } from './models/appointment.types';
 
 @Component({
   selector: 'app-appointment',
@@ -51,14 +52,47 @@ export class AppointmentComponent {
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.required],
     type: ['', Validators.required],
-    date: [null, Validators.required],
+    date: [null as Date | null, Validators.required],
     time: ['', Validators.required],
     notes: [''],
   });
 
   onSubmit() {
     if (this.appointmentForm.valid) {
-      console.log('boking submited', this.appointmentForm.value);
+      const formValue = this.appointmentForm.value;
+
+      if (!formValue.date || !formValue.time) {
+        return;
+      }
+
+      const dateObj = new Date(formValue.date);
+
+      const timeString = formValue.time;
+      const [time, modifier] = timeString.split(' ');
+      let [hours, minutes] = time.split(':');
+
+      if (hours === '12') {
+        hours = '00';
+      }
+      if (modifier === 'PM') {
+        hours = (parseInt(hours, 10) + 12).toString();
+      }
+
+      dateObj.setHours(parseInt(hours, 10), parseInt(minutes, 10));
+
+      const payload: AppointmentPostRequest = {
+        firstName: formValue.firstName || '',
+        lastName: formValue.lastName || '',
+        email: formValue.email || '',
+        phone: formValue.phone || '',
+        type: formValue.type as AppointmentType,
+        appointmentDate: dateObj.toISOString(),
+        notes: formValue.notes || '',
+      };
+
+      console.log('Booking submitted:', payload);
     }
   }
+
+  protected readonly AppointmentType = AppointmentType;
 }
