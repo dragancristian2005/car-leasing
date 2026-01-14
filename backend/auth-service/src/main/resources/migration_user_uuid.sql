@@ -1,0 +1,19 @@
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+BEGIN;
+
+ALTER TABLE _user ADD COLUMN new_id UUID DEFAULT gen_random_uuid();
+
+UPDATE _user SET new_id = gen_random_uuid() WHERE new_id IS NULL;
+
+ALTER TABLE _user ALTER COLUMN new_id SET NOT NULL;
+
+ALTER TABLE _user DROP CONSTRAINT IF EXISTS _user_pkey;
+
+ALTER TABLE _user DROP COLUMN id;
+
+ALTER TABLE _user RENAME COLUMN new_id TO id;
+
+ALTER TABLE _user ADD PRIMARY KEY (id);
+
+COMMIT;
