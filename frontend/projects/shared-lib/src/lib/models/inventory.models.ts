@@ -15,6 +15,7 @@ export interface CarView {
   maxSpeed: number;
   maxCapacity: number;
   acquisition_type: AcquisitionType;
+  imageUrls?: string[];
 }
 
 export enum Transmission {

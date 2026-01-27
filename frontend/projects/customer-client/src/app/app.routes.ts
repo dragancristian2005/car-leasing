@@ -4,33 +4,33 @@ import { authGuard } from 'shared-lib';
 export const routes: Routes = [
   {
     path: 'home',
-    pathMatch: 'full',
     canActivate: [authGuard],
     loadChildren: () => import('./features/home/home.routes').then((m) => m.HOME_ROUTES),
   },
   {
     path: 'buy-lease',
-    pathMatch: 'full',
     canActivate: [authGuard],
     loadChildren: () =>
       import('./features/buy-lease/buy-lease.routes').then((m) => m.BUY_LEASE_ROUTES),
   },
   {
     path: 'appointment',
-    pathMatch: 'full',
     canActivate: [authGuard],
     loadChildren: () =>
       import('./features/appointment/appointment.routes').then((m) => m.APPOINTMENT_ROUTES),
   },
   {
     path: 'contact',
-    pathMatch: 'full',
     canActivate: [authGuard],
     loadChildren: () => import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),
   },
   {
+    path: 'profile',
+    canActivate: [authGuard],
+    loadChildren: () => import('./features/profile/profile.routes').then((m) => m.PROFILE_ROUTES),
+  },
+  {
     path: 'auth',
-    pathMatch: 'full',
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
   {

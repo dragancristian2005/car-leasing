@@ -1,8 +1,8 @@
-<div class="listing">
+<div class="listing" (click)="viewDetails()">
   <img
     class="listing-img"
-    ngSrc="{{ featuredListing1ImgLink }}"
-    alt="Photo of featured listing"
+    [src]="(car().imageUrls && car().imageUrls!.length > 0) ? car().imageUrls![0] : featuredListing1ImgLink"
+    alt="Photo of {{ car().brand }} {{ car().model }}"
     width="100"
     height="100"
   />

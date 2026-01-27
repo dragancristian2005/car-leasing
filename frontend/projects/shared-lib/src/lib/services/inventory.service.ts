@@ -13,6 +13,10 @@ export class InventoryService {
     return this.http.post<CarView[]>(`${this.API_URL}/cars`, filter);
   }
 
+  getCarById(id: string) {
+    return this.http.get<CarView>(`${this.API_URL}/car/id/${id}`);
+  }
+
   getAllBrands() {
     return this.http.get<string[]>(`${this.API_URL}/brands`);
   }

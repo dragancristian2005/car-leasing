@@ -1,0 +1,130 @@
+<div class="page-container" *ngIf="car() as carData; else loading">
+  <div class="details-container">
+    <!-- Image Slider Section -->
+    <div class="slider-section">
+      <div class="slider-container">
+        <button mat-icon-button class="nav-btn prev" (click)="prevImage()" *ngIf="carData.imageUrls && carData.imageUrls.length > 1">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <div class="image-wrapper">
+          <img
+            [src]="(carData.imageUrls && carData.imageUrls.length > 0) ? carData.imageUrls[currentImageIndex()] : 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=2070&auto=format&fit=crop'"
+            alt="{{ carData.brand }} {{ carData.model }}"
+            class="car-image"
+          >
+        </div>
+
+        <button mat-icon-button class="nav-btn next" (click)="nextImage()" *ngIf="carData.imageUrls && carData.imageUrls.length > 1">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <div class="thumbnails" *ngIf="carData.imageUrls && carData.imageUrls.length > 1">
+        <div
+          class="thumb"
+          *ngFor="let img of carData.imageUrls; let i = index"
+          [class.active]="i === currentImageIndex()"
+          (click)="currentImageIndex.set(i)"
+        >
+          <img [src]="img" alt="thumbnail">
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="info-section">
+      <div class="header-info">
+        <h1 class="car-title">{{ carData.year }} {{ carData.brand }} {{ carData.model }}</h1>
+        <p class="price">{{ carData.price | currency:'EUR':'symbol':'1.0-0' }}</p>
+      </div>
+
+      <div class="specs-grid" *ngIf="!showBookingForm()">
+        <div class="spec-item">
+          <span class="label">Mileage</span>
+          <span class="value">{{ carData.mileage | number }} km</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">Fuel</span>
+          <span class="value">{{ carData.fuel }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">Transmission</span>
+          <span class="value">{{ carData.transmission }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">Power</span>
+          <span class="value">{{ carData.hp }} HP</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">Color</span>
+          <span class="value">{{ carData.color }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">Type</span>
+          <span class="value">{{ carData.type }}</span>
+        </div>
+      </div>
+
+      <!-- Booking Form (Replaces Specs when active) -->
+      <div class="booking-form-container" *ngIf="showBookingForm()">
+        <h3>Schedule Test Drive</h3>
+        <form [formGroup]="bookingForm" (ngSubmit)="submitBooking()">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="compact-field">
+              <mat-label>First Name</mat-label>
+              <input matInput formControlName="firstName">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="compact-field">
+              <mat-label>Last Name</mat-label>
+              <input matInput formControlName="lastName">
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="compact-field">
+              <mat-label>Email</mat-label>
+              <input matInput formControlName="email">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="compact-field">
+              <mat-label>Phone</mat-label>
+              <input matInput formControlName="phone">
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="compact-field">
+              <mat-label>Date</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="date" (click)="picker.open()" readonly>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="compact-field">
+              <mat-label>Time</mat-label>
+              <mat-select formControlName="time">
+                <mat-option *ngFor="let slot of timeSlots" [value]="slot">{{ slot }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <button mat-flat-button color="primary" type="submit" class="submit-booking-btn">CONFIRM</button>
+        </form>
+      </div>
+
+      <div class="actions">
+        <button mat-stroked-button *ngIf="showBookingForm()" (click)="toggleBookingForm()" class="cancel-btn">
+          CANCEL
+        </button>
+        <button mat-flat-button color="primary" class="book-btn" (click)="toggleBookingForm()" *ngIf="!showBookingForm()">
+          BOOK TEST DRIVE
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+</ng-template>

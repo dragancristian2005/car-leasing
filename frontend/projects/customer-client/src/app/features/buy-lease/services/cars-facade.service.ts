@@ -22,6 +22,16 @@ export class CarsFacadeService {
     );
   }
 
+  getCarById(id: string) {
+    this.isLoading.set(true);
+    return this.inventoryService.getCarById(id).pipe(
+      tap({
+        error: (err) => this.showSnackBar(err.message),
+      }),
+      finalize(() => this.isLoading.set(false)),
+    );
+  }
+
   getAllBrands() {
     this.isLoading.set(true);
     return this.inventoryService.getAllBrands().pipe(

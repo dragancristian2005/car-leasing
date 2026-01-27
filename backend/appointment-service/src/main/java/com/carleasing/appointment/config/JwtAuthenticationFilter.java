@@ -59,6 +59,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String userId = claims.get("id", String.class);
 
             if(userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                // Default to a safe role if null, or handle error
+                if (role == null) {
+                    role = "CUSTOMER"; // Default fallback
+                }
+
                 SimpleGrantedAuthority authority = new SimpleGrantedAuthority(role);
 
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(

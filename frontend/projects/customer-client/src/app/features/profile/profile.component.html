@@ -1,0 +1,107 @@
+<div class="profile-container">
+  @if (isAuthLoading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading profile...</p>
+    </div>
+  } @else if (user()) {
+    <div class="profile-header">
+      <div class="avatar-placeholder">
+        <mat-icon>person</mat-icon>
+      </div>
+      <div class="user-info">
+        <h1>{{ user()?.firstName }} {{ user()?.lastName }}</h1>
+        <p class="email">{{ user()?.email }}</p>
+        <p class="username">&#64; {{ user()?.username }}</p>
+      </div>
+    </div>
+
+    <div class="appointments-section">
+      <h2>My Appointments</h2>
+
+      @if (isAppointmentLoading()) {
+        <div class="loading-container">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Loading appointments...</p>
+        </div>
+      } @else {
+        <mat-tab-group animationDuration="0ms">
+          <mat-tab label="Upcoming">
+            <div class="appointments-list">
+              @if (upcomingAppointments().length === 0) {
+                <div class="empty-state">
+                  <mat-icon>event_busy</mat-icon>
+                  <p>No upcoming appointments scheduled.</p>
+                </div>
+              } @else {
+                @for (app of upcomingAppointments(); track app.id) {
+                  <mat-card class="appointment-card upcoming">
+                    <mat-card-header>
+                      <mat-icon mat-card-avatar>calendar_today</mat-icon>
+                      <mat-card-title>{{ app.type | titlecase }}</mat-card-title>
+                      <div class="date-badge">
+                        {{ app.appointmentDate | date:'MMM d, y' }}
+                      </div>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="time-row">
+                        <mat-icon>access_time</mat-icon>
+                        <span>{{ app.appointmentDate | date:'shortTime' }}</span>
+                      </div>
+                      @if (app.notes) {
+                        <div class="notes-section">
+                          <p class="label">Notes:</p>
+                          <p>{{ app.notes }}</p>
+                        </div>
+                      }
+                    </mat-card-content>
+                  </mat-card>
+                }
+              }
+            </div>
+          </mat-tab>
+
+          <mat-tab label="Past">
+            <div class="appointments-list">
+              @if (pastAppointments().length === 0) {
+                <div class="empty-state">
+                  <mat-icon>history</mat-icon>
+                  <p>No past appointments found.</p>
+                </div>
+              } @else {
+                @for (app of pastAppointments(); track app.id) {
+                  <mat-card class="appointment-card past">
+                    <mat-card-header>
+                      <mat-icon mat-card-avatar>event_available</mat-icon>
+                      <mat-card-title>{{ app.type | titlecase }}</mat-card-title>
+                      <div class="date-badge">
+                        {{ app.appointmentDate | date:'MMM d, y' }}
+                      </div>
+                    </mat-card-header>
+                    <mat-card-content>
+                      <div class="time-row">
+                        <mat-icon>access_time</mat-icon>
+                        <span>{{ app.appointmentDate | date:'shortTime' }}</span>
+                      </div>
+                      @if (app.notes) {
+                        <div class="notes-section">
+                          <p class="label">Notes:</p>
+                          <p>{{ app.notes }}</p>
+                        </div>
+                      }
+                    </mat-card-content>
+                  </mat-card>
+                }
+              }
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      }
+    </div>
+  } @else {
+    <div class="error-state">
+      <mat-icon>error_outline</mat-icon>
+      <p>Could not load profile information.</p>
+    </div>
+  }
+</div>

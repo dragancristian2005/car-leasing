@@ -1,5 +1,6 @@
 package com.carleasing.common.model;
 
+import com.fasterxml.jackson.annotation.JsonValue;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -11,5 +12,6 @@ public enum AppointmentType {
     CONSULTATION("consultation"),
     FINANCE("finance");
 
+    @JsonValue
     private final String value;
 }

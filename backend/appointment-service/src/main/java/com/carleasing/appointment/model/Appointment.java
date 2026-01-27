@@ -38,7 +38,7 @@ public class Appointment {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private AppointmentType appointmentType;
+    private AppointmentType type;
 
     @Column(nullable = false)
     private String appointmentDate;

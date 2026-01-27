@@ -1,6 +1,6 @@
 import { computed, Injectable, signal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { AuthResponse, LoginRequest, RegisterRequest } from '../models/auth.models';
+import { AuthResponse, LoginRequest, RegisterRequest, User } from '../models/auth.models';
 import { tap } from 'rxjs';
 
 @Injectable({
@@ -25,6 +25,10 @@ export class AuthService {
     return this.http
       .post<AuthResponse>(`${this.API_URL}/register`, registerCredentials)
       .pipe(tap((res) => this.setToken(res.token)));
+  }
+
+  whoami() {
+    return this.http.get<User>(`${this.API_URL}/whoami`);
   }
 
   logout() {

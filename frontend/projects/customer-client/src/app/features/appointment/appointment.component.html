@@ -77,6 +77,20 @@
             </mat-select>
             <mat-icon matSuffix>access_time</mat-icon>
           </mat-form-field>
+          @if(appointmentForm.get('type')?.value === AppointmentType.TEST_DRIVE) {
+            <mat-form-field appearance="outline">
+              <mat-label>Selected Car</mat-label>
+              <mat-select formControlName="carId" [disabled]="isCarsLoading()">
+                @if (isCarsLoading()) {
+                  <mat-option>Loading cars...</mat-option>
+                } @else {
+                  @for (car of availableCars(); track car.id) {
+                    <mat-option [value]="car.id">{{ car.brand }} {{ car.model }}</mat-option>
+                  }
+                }
+              </mat-select>
+            </mat-form-field>
+          }
         </div>
 
         <mat-form-field appearance="outline" class="full-width">
@@ -89,7 +103,13 @@
           ></textarea>
         </mat-form-field>
 
-        <button mat-flat-button type="submit" class="submit-btn">CONFIRM BOOKING</button>
+        <button mat-flat-button type="submit" class="submit-btn" [disabled]="isAppointmentLoading()">
+          @if (isAppointmentLoading()) {
+            Processing...
+          } @else {
+            CONFIRM BOOKING
+          }
+        </button>
       </form>
     </div>
   </section>

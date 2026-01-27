@@ -3,11 +3,15 @@ package com.carleasing.auth.service;
 import com.carleasing.auth.dto.AuthResponse;
 import com.carleasing.auth.dto.LoginRequest;
 import com.carleasing.auth.dto.RegisterRequest;
+import com.carleasing.auth.dto.UserView;
 import com.carleasing.auth.exception.InvalidCredentialsException;
 import com.carleasing.auth.exception.UserAlreadyExistsException;
 import com.carleasing.auth.model.User;
 import com.carleasing.auth.repository.UserRepository;
+import com.carleasing.common.model.Role;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,7 +34,7 @@ public class AuthService {
                 .username(request.username())
                 .firstName(request.firstName())
                 .lastName(request.lastName())
-                .role(request.role())
+                .role(request.role() != null ? request.role() : Role.CUSTOMER)
                 .build();
 
         User createdUser = userRepository.save(user);
@@ -48,5 +52,20 @@ public class AuthService {
         String token = jwtService.generateToken(user);
 
         return new AuthResponse(token);
+    }
+    
+    public UserView whoami() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new InvalidCredentialsException("User not found"));
+        return new UserView(
+                user.getId(),
+                user.getEmail(),
+                user.getUsername(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getRole()
+        );
     }
 }

@@ -12,6 +12,7 @@
   transition:
     transform 0.2s ease-in-out,
     box-shadow 0.2s ease-in-out;
+  cursor: pointer; // Added cursor pointer
 
   .listing-img {
     width: 100%;
