@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { AppointmentPostRequest } from '../models/appointment.models';
+import { AppointmentPostRequest, Appointment } from '../models/appointment.models';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +13,11 @@ export class AppointmentService {
     return this.http.post<AppointmentPostRequest>(`${this.API_URL}/create`, appointmentData);
   }
 
-  getUserAppointments() {
-    return this.http.get<any[]>(`${this.API_URL}/history`);
+  getUserAppointments(userId: string) {
+    return this.http.get<Appointment[]>(`${this.API_URL}/user/${userId}`);
+  }
+
+  getAllAppointments() {
+    return this.http.get<Appointment[]>(`${this.API_URL}/getAll`);
   }
 }

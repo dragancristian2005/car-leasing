@@ -1,0 +1,19 @@
+.appointments-container {
+  padding: 20px;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h1 {
+      margin: 0;
+      color: #333;
+    }
+  }
+
+  table {
+    width: 100%;
+  }
+}

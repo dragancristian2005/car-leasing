@@ -1,0 +1,49 @@
+@options
+@packages
+-classpath
+'/Users/dragancristian/.m2/repository/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar:/Users/dragancristian/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar'
+-encoding
+'UTF-8'
+-protected
+--release
+21
+-sourcepath
+'/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/src/main/java'
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'common-lib 0.0.1-SNAPSHOT API'
+-use
+-version
+-windowtitle
+'common-lib 0.0.1-SNAPSHOT API'
+com.carleasing.common.model
+/Users/dragancristian/.m2/repository/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar = 1731631169000
+/Users/dragancristian/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar = 1720198258000
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/src/main/java = 1763665627139
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/tag-search-index.js = 1769557469398
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/overview-tree.html = 1769557469394
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/module-search-index.js = 1769557469398
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/index.html = 1769557469403
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/package-search-index.js = 1769557469398
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/link.svg = 1769557469406
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/index-all.html = 1769557469402
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/allpackages-index.html = 1769557469398
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/member-search-index.js = 1769557469398
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/copy.svg = 1769557469406
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/script.js = 1769557469405
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/stylesheet.css = 1769557469405
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/search-page.js = 1769557469407
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/help-doc.html = 1769557469404
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/element-list = 1769557469378
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/search.html = 1769557469403
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/allclasses-index.html = 1769557469397
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/type-search-index.js = 1769557469398
+/Users/dragancristian/DEV/projects/p3-proiect-gr3-dragancristian2005/backend/common-lib/target/site/apidocs/search.js = 1769557469406

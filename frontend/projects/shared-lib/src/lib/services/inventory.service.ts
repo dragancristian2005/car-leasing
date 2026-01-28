@@ -20,4 +20,16 @@ export class InventoryService {
   getAllBrands() {
     return this.http.get<string[]>(`${this.API_URL}/brands`);
   }
+
+  createCar(car: CarView) {
+    return this.http.post<CarView>(`${this.API_URL}/car`, car);
+  }
+
+  updateCar(car: CarView) {
+    return this.http.put<CarView>(`${this.API_URL}/car/id/${car.id}`, car);
+  }
+
+  deleteCar(id: string) {
+    return this.http.delete<void>(`${this.API_URL}/car/id/${id}`);
+  }
 }

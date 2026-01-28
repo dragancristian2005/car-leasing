@@ -73,4 +73,7 @@ public class AppointmentService {
         return appointmentRepository.findAllByUserId(userId);
     }
 
+    public List<Appointment> getAllAppointments() {
+        return appointmentRepository.findAll();
+    }
 }

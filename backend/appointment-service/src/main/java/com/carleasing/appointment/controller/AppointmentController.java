@@ -17,6 +17,11 @@ import java.util.List;
 public class AppointmentController {
     private final AppointmentService appointmentService;
 
+    @GetMapping("/getAll")
+    public ResponseEntity<List<Appointment>> getAllAppointments() {
+        return ResponseEntity.ok(appointmentService.getAllAppointments());
+    }
+
     @GetMapping("/history")
     public ResponseEntity<List<Appointment>> getAppointmentHistory() {
         return ResponseEntity.ok(appointmentService.getAppointmentHistory());

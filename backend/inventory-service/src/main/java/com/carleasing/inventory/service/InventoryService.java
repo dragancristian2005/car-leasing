@@ -57,6 +57,20 @@ public class InventoryService {
         return new CreateCarResponse(carMapper.toView(savedCar));
     }
 
+    public CarView updateCar(UUID id, CreateCarRequest carRequest) {
+        Car existingCar = carRepository.findById(id)
+                .orElseThrow(() -> new CarNotFoundException("Car with id " + id + " not found"));
+
+        // Check if VIN is being changed to one that already exists
+        if (!existingCar.getVin().equals(carRequest.vin()) && carRepository.existsByVin(carRequest.vin())) {
+            throw new CarAlreadyExists("Car with VIN " + carRequest.vin() + " already exists");
+        }
+
+        carMapper.updateEntityFromRequest(carRequest, existingCar);
+        Car updatedCar = carRepository.save(existingCar);
+        return carMapper.toView(updatedCar);
+    }
+
     public void deleteCar(UUID id) {
         if (!carRepository.existsById(id)) {
             throw new CarNotFoundException("Car with id " + id + " not found");

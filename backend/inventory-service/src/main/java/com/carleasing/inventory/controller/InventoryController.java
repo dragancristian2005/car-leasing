@@ -48,6 +48,12 @@ public class InventoryController {
                 .body(inventoryService.createCar(request));
     }
 
+    @PutMapping("/car/id/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<CarView> updateCar(@PathVariable UUID id, @RequestBody CreateCarRequest request) {
+        return ResponseEntity.ok(inventoryService.updateCar(id, request));
+    }
+
     @DeleteMapping("/car/id/{id}")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Void> deleteCar(@PathVariable UUID id) {

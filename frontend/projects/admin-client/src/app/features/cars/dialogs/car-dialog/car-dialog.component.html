@@ -1,0 +1,114 @@
+<h2 mat-dialog-title>{{ data.car ? 'Edit Car' : 'Add New Car' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="carForm" class="car-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Brand</mat-label>
+        <input matInput formControlName="brand" placeholder="Toyota" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Model</mat-label>
+        <input matInput formControlName="model" placeholder="Camry" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>VIN</mat-label>
+        <input matInput formControlName="vin" placeholder="VIN Number" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Type</mat-label>
+        <input matInput formControlName="type" placeholder="Sedan, SUV, etc." />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Year</mat-label>
+        <input matInput type="number" formControlName="year" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" formControlName="price" />
+        <span matPrefix>$&nbsp;</span>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Transmission</mat-label>
+        <mat-select formControlName="transmission">
+          @for (trans of transmissions; track trans) {
+            <mat-option [value]="trans">{{ trans }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fuel</mat-label>
+        <mat-select formControlName="fuel">
+          @for (fuel of fuels; track fuel) {
+            <mat-option [value]="fuel">{{ fuel }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Acquisition Type</mat-label>
+        <mat-select formControlName="acquisition_type">
+          @for (type of acquisitionTypes; track type) {
+            <mat-option [value]="type">{{ type }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Color</mat-label>
+        <input matInput formControlName="color" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Mileage</mat-label>
+        <input matInput type="number" formControlName="mileage" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Weight (kg)</mat-label>
+        <input matInput type="number" formControlName="weight" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Horsepower</mat-label>
+        <input matInput type="number" formControlName="hp" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Max Speed (km/h)</mat-label>
+        <input matInput type="number" formControlName="maxSpeed" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Max Capacity</mat-label>
+        <input matInput type="number" formControlName="maxCapacity" />
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="carForm.invalid">
+    {{ data.car ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

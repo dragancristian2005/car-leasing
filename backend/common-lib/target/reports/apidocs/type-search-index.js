@@ -1,0 +1,1 @@
+typeSearchIndex = [{"p":"com.carleasing.common.model","l":"AcquisitionType"},{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"com.carleasing.common.model","l":"AppointmentType"},{"p":"com.carleasing.common.model","l":"Fuel"},{"p":"com.carleasing.common.model","l":"Role"},{"p":"com.carleasing.common.model","l":"Transmission"}];updateSearchResults();
