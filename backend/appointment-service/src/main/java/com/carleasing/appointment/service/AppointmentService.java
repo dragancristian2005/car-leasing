@@ -7,8 +7,6 @@ import com.carleasing.appointment.mapper.AppointmentMapper;
 import com.carleasing.appointment.model.Appointment;
 import com.carleasing.appointment.repository.AppointmentRepository;
 import com.carleasing.common.model.AppointmentType;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;

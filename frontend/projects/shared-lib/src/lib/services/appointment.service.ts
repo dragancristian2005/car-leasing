@@ -13,8 +13,8 @@ export class AppointmentService {
     return this.http.post<AppointmentPostRequest>(`${this.API_URL}/create`, appointmentData);
   }
 
-  getUserAppointments(userId: string) {
-    return this.http.get<Appointment[]>(`${this.API_URL}/user/${userId}`);
+  getUserAppointments() {
+    return this.http.get<Appointment[]>(`${this.API_URL}/history`);
   }
 
   getAllAppointments() {
