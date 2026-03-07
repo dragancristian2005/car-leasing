@@ -1,16 +1,12 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { InventoryService, CarView } from 'shared-lib';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { inject, Injectable } from '@angular/core';
+import { InventoryService, CarView, BaseFacadeService } from 'shared-lib';
 import { tap, finalize } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class CarsFacadeService {
+export class CarsFacadeService extends BaseFacadeService {
   private inventoryService = inject(InventoryService);
-  private snackBar = inject(MatSnackBar);
-
-  isLoading = signal(false);
 
   getAllCars() {
     this.isLoading.set(true);
@@ -53,14 +49,5 @@ export class CarsFacadeService {
       }),
       finalize(() => this.isLoading.set(false)),
     );
-  }
-
-  private showSnackBar(message: string, action: string = 'Close') {
-    this.snackBar.open(message, action, {
-      duration: 3000,
-      horizontalPosition: 'center',
-      verticalPosition: 'bottom',
-      panelClass: ['error-snack-bar'],
-    });
   }
 }

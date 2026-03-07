@@ -13,4 +13,4 @@ spring:
       ddl-auto: update
 
 jwt:
-  secret: ${JWT.SECRET}
+  secret: ${JWT_SECRET}

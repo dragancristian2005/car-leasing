@@ -1,16 +1,12 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { AppointmentService, Appointment } from 'shared-lib';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { inject, Injectable } from '@angular/core';
+import { AppointmentService, Appointment, BaseFacadeService } from 'shared-lib';
 import { tap, finalize } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class AppointmentsFacadeService {
+export class AppointmentsFacadeService extends BaseFacadeService {
   private appointmentService = inject(AppointmentService);
-  private snackBar = inject(MatSnackBar);
-
-  isLoading = signal(false);
 
   getAllAppointments() {
     this.isLoading.set(true);
@@ -20,14 +16,5 @@ export class AppointmentsFacadeService {
       }),
       finalize(() => this.isLoading.set(false)),
     );
-  }
-
-  private showSnackBar(message: string, action: string = 'Close') {
-    this.snackBar.open(message, action, {
-      duration: 3000,
-      horizontalPosition: 'center',
-      verticalPosition: 'bottom',
-      panelClass: ['error-snack-bar'],
-    });
   }
 }

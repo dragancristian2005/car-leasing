@@ -1,18 +1,14 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { AuthService } from 'shared-lib';
+import { inject, Injectable } from '@angular/core';
+import { AuthService, BaseFacadeService } from 'shared-lib';
 import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { finalize, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-export class AuthFacadeService {
+export class AuthFacadeService extends BaseFacadeService {
   private authService = inject(AuthService);
   private router = inject(Router);
-  private snackBar = inject(MatSnackBar);
-
-  isLoading = signal(false);
 
   whoami() {
     this.isLoading.set(true);
@@ -22,14 +18,5 @@ export class AuthFacadeService {
       }),
       finalize(() => this.isLoading.set(false)),
     );
-  }
-
-  private showSnackBar(message: string, action: string = 'Close') {
-    this.snackBar.open(message, action, {
-      duration: 3000,
-      horizontalPosition: 'center',
-      verticalPosition: 'bottom',
-      panelClass: ['error-snack-bar'],
-    });
   }
 }
