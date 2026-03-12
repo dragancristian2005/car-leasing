@@ -1,0 +1,97 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: car-dealership-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: car-leasing
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d car-leasing']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build:
+      context: ./backend
+      dockerfile: auth-service/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/car-leasing
+      DB_USER: postgres
+      DB_PASS: postgres
+      JWT_SECRET: change-this-secret-in-production
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  inventory-service:
+    build:
+      context: ./backend
+      dockerfile: inventory-service/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/car-leasing
+      DB_USER: postgres
+      DB_PASS: postgres
+      JWT_SECRET: change-this-secret-in-production
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  appointment-service:
+    build:
+      context: ./backend
+      dockerfile: appointment-service/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/car-leasing
+      DB_USER: postgres
+      DB_PASS: postgres
+      JWT_SECRET: change-this-secret-in-production
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api-gateway:
+    build:
+      context: ./backend
+      dockerfile: api-gateway/Dockerfile
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:8081
+      INVENTORY_SERVICE_URL: http://inventory-service:8082
+      APPOINTMENT_SERVICE_URL: http://appointment-service:8083
+    depends_on:
+      - auth-service
+      - inventory-service
+      - appointment-service
+    ports:
+      - '8080:8080'
+
+  customer-client:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: customer-client
+    depends_on:
+      - api-gateway
+    ports:
+      - '4200:80'
+
+  admin-client:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: admin-client
+    depends_on:
+      - api-gateway
+    ports:
+      - '4201:80'
+
+volumes:
+  postgres_data:
